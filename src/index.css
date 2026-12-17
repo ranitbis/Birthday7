@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FFFBF7;
+  --color-blush-50: #FFF5F7;
+  --color-blush-100: #FCE7EF;
+  --color-blush-200: #F8CEDE;
+  --color-rose-gold: #C58B7B;
+  --color-rose-gold-light: #E6C4BA;
+  --color-cherry: #C81E4A;
+  --color-cherry-dark: #A11539;
+  --color-burgundy: #5E132B;
+  --color-burgundy-deep: #3B0D1D;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFFBF7;
+    color: #3B0D1D;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.luxury-cream-canvas {
+  background-color: #FFFBF7;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(248, 206, 222, 0.34) 0%, transparent 46%),
+    radial-gradient(circle at 88% 88%, rgba(230, 196, 186, 0.28) 0%, transparent 48%),
+    radial-gradient(circle at 50% 50%, rgba(255, 253, 249, 0.9) 0%, rgba(255, 245, 248, 0.6) 100%);
+}
+
+.luxury-burgundy-canvas {
+  background-color: #2A0814;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(200, 30, 74, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 84% 85%, rgba(197, 139, 123, 0.16) 0%, transparent 46%),
+    linear-gradient(180deg, #3B0D1D 0%, #4A1023 48%, #260712 100%);
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes spotlight-ripple {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.92;
+  }
+  70% {
+    transform: scale(1.13);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.13);
+    opacity: 0;
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4.2s ease-in-out infinite;
+}
+
+/* Compositor-only animated halo drawing attention to the exact next button to tap */
+.tap-spotlight {
+  position: relative;
+  box-shadow: 0 0 0 2px #FFFBF7, 0 0 0 4px #C81E4A, 0 10px 24px -8px rgba(200, 30, 74, 0.55);
+}
+
+.tap-spotlight::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid #FFD166;
+  pointer-events: none;
+  animation: spotlight-ripple 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.tap-spotlight-dark {
+  position: relative;
+  box-shadow: 0 0 0 2px #270813, 0 0 0 4px #FFD166, 0 10px 24px -8px rgba(255, 209, 102, 0.5);
+}
+
+.tap-spotlight-dark::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid #FFD166;
+  pointer-events: none;
+  animation: spotlight-ripple 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .tap-spotlight::after,
+  .tap-spotlight-dark::after {
+    animation: none;
+  }
+}

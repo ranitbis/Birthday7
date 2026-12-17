@@ -1,0 +1,6 @@
+{
+  "name": "Anushka's Little World",
+  "description": "A luxury kawaii romantic birthday dashboard created with love by Ranit for Anushka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
